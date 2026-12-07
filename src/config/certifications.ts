@@ -9,15 +9,45 @@ export type CertificationType = {
 }
 
 export const certificationsHeadLine = "Professional Certifications"
-export const certificationsIntro = "Industry-recognized certifications demonstrating expertise in cloud architecture, AI solutions, DevOps, and modern software development practices."
+export const certificationsIntro = "Certifications in cloud architecture, containers, Python and AI."
 
 export const certifications: Array<CertificationType> = [
+  {
+    title: 'PCAP - Certified Associate Python Programmer',
+    issuer: 'Python Institute',
+    date: 'Nov 2026',
+    icon: 'python'
+  },
+  {
+    title: 'Professional Cloud Architect',
+    issuer: 'CloudSkills Institute',
+    date: 'Mar 2025',
+    icon: 'cloud'
+  },
+  {
+    title: 'Certified AI Solutions Developer',
+    issuer: 'OpenAI Academy',
+    date: 'Jan 2025',
+    icon: 'sparkles'
+  },
   {
     title: 'AWS Academy Graduate - Cloud Foundations',
     issuer: 'Amazon Web Services',
     date: 'Nov 2024',
     credentialUrl: 'https://www.credly.com/badges/12820253-5c07-4e09-a02f-ac0c6635862e/linked_in_profile',
     icon: 'amazonaws'
+  },
+  {
+    title: 'Docker & Kubernetes Engineer',
+    issuer: 'KodeKloud',
+    date: 'Sep 2024',
+    icon: 'docker'
+  },
+  {
+    title: 'Azure AI Fundamentals (AI-900)',
+    issuer: 'Microsoft',
+    date: 'Aug 2024',
+    icon: 'brain'
   },
   {
     title: 'AWS Cloud Practitioner (CLF-C02)',

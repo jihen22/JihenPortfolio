@@ -1,6 +1,6 @@
 // activity
 export const activityHeadLine = "Activity I share on LinkedIn"
-export const activityIntro = "Insights on AI, Cloud Architecture, and Full-Stack Development"
+export const activityIntro = "Posts about cloud, DevOps, data and AI"
 
 export const tweetIds = [
   // Add your tweet IDs here if you have a Twitter/X account

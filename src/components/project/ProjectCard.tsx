@@ -1,57 +1,77 @@
-"use client"
-
-import { ArrowRightIcon, HashIcon } from 'lucide-react'
-import Image from 'next/image'
-import { ArrowUpRight } from '@phosphor-icons/react'
-import { ProjectItemType } from '@/config/infoConfig'
-import { utm_source } from '@/config/siteConfig'
 import Link from 'next/link'
-import { Favicon } from "favicon-stealer";
+import { ArrowUpRight, Github } from 'lucide-react'
+import clsx from 'clsx'
+import { ProjectItemType } from '@/config/infoConfig'
 
-export function ProjectCard({ project, titleAs }: { project: ProjectItemType, titleAs?: keyof JSX.IntrinsicElements }) {
-  const utmLink = `${project.link.href}`
-  let Component = titleAs ?? 'h2'
+function initials(name: string) {
+  return name
+    .replace(/[^A-Za-z0-9 ]/g, '')
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join('')
+}
+
+export function ProjectCard({
+  project,
+  titleAs,
+  featured = false,
+}: {
+  project: ProjectItemType
+  titleAs?: keyof JSX.IntrinsicElements
+  featured?: boolean
+}) {
+  const Component = titleAs ?? 'h2'
+  const stack = project.techStack ?? project.tags ?? []
+
   return (
-    <li className='group relative flex flex-col items-start h-full'>
-      <div className="relative flex flex-col justify-between h-full w-full p-4 rounded-2xl border border-muted-foreground/20 shadow-sm transition-all group-hover:scale-[1.03] group-hover:shadow-md group-hover:bg-muted/5">
-        <div className=''>
-          <div className='flex flex-col sm:flex-row justify-center sm:justify-start items-start sm:items-center gap-4'>
-            <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full">
-              <Favicon url={project.link.href} src={project.logo} alt={`${project.name} logo`} />
-            </div>
-            <Component className="text-base font-semibold">
-              {project.name}
-            </Component>
-          </div>
-          <p className="relative z-10 mt-2 text-sm text-muted-foreground ml-2">
-            {project.description}
-          </p>
+    <li className={clsx('group relative flex h-full', featured && 'sm:col-span-2 lg:col-span-2')}>
+      <div className="card-surface card-hover relative flex h-full w-full flex-col overflow-hidden p-5 sm:p-6">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-brand opacity-0 transition-opacity group-hover:opacity-100"
+        />
+        <div className="flex items-start justify-between gap-4">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-brand font-display text-sm font-bold text-white shadow-md shadow-primary/20">
+            {initials(project.name)}
+          </span>
+          <ArrowUpRight className="h-5 w-5 text-muted-foreground transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
         </div>
 
-        <div className="relative z-10 mt-auto pt-4 ml-1">
-          {project.tags && project.tags.length > 0 && (
-            <div className="flex flex-wrap gap-x-2 items-center">
-              {project.tags.map((tag, index) => (
-                <div
-                  key={index}
-                  className="flex items-center justify-center space-x-0.5 group"
-                >
-                  <HashIcon className="w-3 h-3 text-muted-foreground icon-scale" />
-                  <span className="text-xs text-muted-foreground tracking-tighter">
-                    {tag}
-                  </span>
-                </div>
+        {project.category && project.category.length > 0 && (
+          <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">
+            {project.category.join(' · ')}
+          </p>
+        )}
+        <Component className={clsx('mt-1 font-display font-semibold tracking-tight', featured ? 'text-xl sm:text-2xl' : 'text-lg')}>
+          {project.name}
+        </Component>
+        <p className={clsx('mt-2 text-sm leading-relaxed text-muted-foreground', featured && 'sm:text-base')}>
+          {project.description}
+        </p>
+
+        <div className="mt-auto pt-5">
+          {stack.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {stack.map((tech) => (
+                <span key={tech} className="chip">{tech}</span>
               ))}
             </div>
           )}
+          <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground group-hover:text-foreground">
+            <Github className="h-3.5 w-3.5" />
+            {project.link.label}
+          </p>
         </div>
+
         <Link
-          href={utmLink}
-          target='_blank'
-          rel='noopener noreferrer'
-          className='absolute inset-0 z-20'>
-          <ArrowUpRight size={32} weight="duotone" className="absolute top-4 right-4 h-4 w-4 group-hover:text-primary group-hover:cursor-pointer" />
-        </Link>
+          href={project.link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+          aria-label={`${project.name}: ${project.link.label}`}
+        />
       </div>
     </li>
   )

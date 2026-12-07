@@ -12,24 +12,24 @@ export * from './contact'
 
 // personal info
 export const name = 'Jihen Messaoud'
-export const headline = 'Full-Stack Developer | AI-Driven Solutions & Cloud Innovation'
-export const introduction = 'Results-driven Full-Stack Developer with expertise in AI-powered solutions and cloud architecture. Passionate about building scalable microservices and delivering enterprise-grade applications.'
+export const headline = 'Software Engineer | Cloud & DevOps | Data & AI'
+export const introduction = "Software engineer with a Master's in Software Engineering (ISIMM, Université de Monastir), now a fourth-year engineering student in Data and Artificial Intelligence at TEK-UP. I build and deploy cloud-native applications, set up CI/CD pipelines, and work on NLP and machine learning projects."
 export const email = 'jihenmessaoud992@gmail.com'
 export const githubUsername = 'jihen22'
 
 // about page
-export const aboutMeHeadline = "I'm Jihen Messaoud, a Full-Stack Developer based in Gafsa, Tunisia."
+export const aboutMeHeadline = "I'm Jihen Messaoud, a software engineer working on Cloud, DevOps, Data and AI, based in Tunis, Tunisia."
 export const aboutParagraphs = [
-  "I'm a results-driven Full-Stack Developer with a passion for building AI-powered solutions and scalable cloud architectures. I hold a Professional Master's Degree in Software Engineering from ISIMM, where I specialized in AI-driven organizational solutions.",
-  "Throughout my career, I've worked on diverse projects ranging from intelligent CRUD generators to enterprise-grade microservices platforms. My expertise spans full-stack development, cloud infrastructure (Azure, AWS), DevOps practices, and AI/ML integration.",
-  "I'm deeply committed to continuous learning and innovation. I've earned multiple certifications in cloud architecture, AI solutions, and DevOps. When I'm not coding, I enjoy exploring new technologies, contributing to open-source projects, and collaborating with talented teams to solve complex problems.",
-  "I'm trying to stay consistent, but sometimes life gets in the way. You can check my GitHub profile if you are interested in seeing what I'm working on!"
+  "I hold a Professional Master's (2025) and a Bachelor's (2023) in Software Engineering from ISIMM, Université de Monastir. My master's thesis was an AI-based solution for organizational culture alignment. I'm now a fourth-year engineering student in Data and Artificial Intelligence at TEK-UP.",
+  "At AiLine I set up CI/CD pipelines with Azure DevOps, containerized microservices with Docker and deployed them on Azure, and added Elasticsearch monitoring so the team could detect and diagnose issues early. I also built AiLine Pro, an AI platform that analyzes organizational culture with NLP and machine learning.",
+  "I like automating repetitive work and documenting what I build. I use AI tools in my workflow and check what they produce. Right now I'm learning advanced Kubernetes and Azure cloud architecture.",
+  "I'm looking for a role that combines reliable, secure infrastructure with data and AI. I speak Arabic (native), English and French (bilingual), with some German and Spanish."
 ]
 
 
 // blog
-export const blogHeadLine = "Insights on AI, Cloud Architecture & Full-Stack Development"
-export const blogIntro = "Sharing my thoughts on AI-driven solutions, cloud innovation, DevOps practices, and modern software engineering."
+export const blogHeadLine = "Notes on Cloud, DevOps, Data & AI"
+export const blogIntro = "Notes on cloud infrastructure, CI/CD, monitoring, and machine learning projects."
 
 
 // social links
@@ -64,47 +64,64 @@ export const socialLinks: Array<SocialLinkType> = [
 
 // https://simpleicons.org/
 export const techIcons = [
-  // Languages
-  "typescript",
-  "javascript",
-  "php",
-  "python",
-  "java",
-  "cplusplus",
-  "html5",
-  "css3",
-  "mysql", // Changed from "sql" - SQL is not a brand, using MySQL as representative
-  // Frontend
-  "angular",
-  "react",
-  "bootstrap",
-  "jquery",
-  // Backend
-  "laravel",
-  "springboot",
-  "nodedotjs", // Changed from "nodejs"
-  "express",
-  // Databases
-  "mysql",
-  "postgresql",
-  "mongodb",
-  "elasticsearch",
-  // DevOps & Cloud
+  // Cloud & DevOps
+  "microsoftazure",
+  "amazonaws",
   "docker",
   "kubernetes",
+  "jenkins",
+  "azuredevops",
   "git",
   "github",
   "gitlab",
-  "jenkins",
-  "azure",
-  "amazonaws",
-  // AI & Data Science
-  "tensorflow",
-  "python", // for PySpark
   // Monitoring
+  "elasticsearch",
   "prometheus",
   "grafana",
-  // Tools
-  "visualstudio",
-  "intellijidea"
+  // Backend & Databases
+  "springboot",
+  "laravel",
+  "nodedotjs",
+  "django",
+  "postgresql",
+  "mysql",
+  "mongodb",
+  // Frontend
+  "angular",
+  "react",
+  "typescript",
+  "bootstrap",
+  // Data & AI
+  "python",
+  "tensorflow",
+  "apachespark",
+  "tableau",
+  // Languages
+  "openjdk",
+  "javascript",
+  "php",
 ];
+
+// skills, grouped like the GitHub profile README
+export type SkillGroupType = {
+  title: string
+  icon: 'cloud' | 'activity' | 'server' | 'layout' | 'brain' | 'code'
+  items: string[]
+}
+
+export const skillGroups: Array<SkillGroupType> = [
+  { title: 'Cloud & DevOps', icon: 'cloud', items: ['Azure', 'AWS', 'Docker', 'Kubernetes', 'Jenkins', 'Azure DevOps', 'Git', 'GitHub / GitLab'] },
+  { title: 'Monitoring', icon: 'activity', items: ['Elasticsearch', 'Prometheus', 'Grafana'] },
+  { title: 'Backend & Databases', icon: 'server', items: ['Spring Boot', 'Django', 'Laravel', 'Node.js', 'PostgreSQL', 'MySQL', 'MongoDB'] },
+  { title: 'Frontend', icon: 'layout', items: ['Angular', 'React', 'TypeScript', 'Bootstrap', 'Tailwind CSS'] },
+  { title: 'Data & AI', icon: 'brain', items: ['Python', 'NLP', 'Machine Learning', 'TensorFlow', 'PySpark', 'Tableau'] },
+  { title: 'Languages & Practices', icon: 'code', items: ['Java', 'Python', 'JavaScript', 'PHP', 'SQL', 'REST APIs', 'Microservices', 'Agile / Scrum', 'TDD'] },
+]
+
+// headline numbers shown under the hero
+export const heroStats = [
+  { value: '3', label: 'Internships' },
+  { value: '6', label: 'Certifications' },
+  { value: '60%', label: 'Faster DB setup (CRUD generator)' },
+  { value: '15h+', label: 'Manual work saved / month' },
+]

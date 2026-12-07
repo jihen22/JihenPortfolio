@@ -13,16 +13,23 @@ export type EducationItemType = {
   
   export const educationList: Array<EducationItemType> = [
     {
-      school: 'Higher Institute of Informatics and Mathematics of Monastir (ISIMM)',
-      major: 'Professional Master\'s Degree in Software Engineering',
+      school: 'TEK-UP University',
+      major: 'Engineering Degree in Computer Science, Data and Artificial Intelligence track (fourth year, in progress)',
+      logo: 'college',
+      start: 'Sep 2026',
+      end: 'Present'
+    },
+    {
+      school: 'ISIMM, Université de Monastir',
+      major: 'Professional Master\'s in Software Engineering (thesis: AI-based solution for organizational culture alignment)',
       image: '/images/images2/education/isimmlogo.png',
       logo: 'college',
       start: 'Sep 2023',
       end: 'Oct 2025'
     },
     {
-      school: 'Higher Institute of Informatics and Mathematics of Monastir (ISIMM)',
-      major: 'Bachelor\'s Degree in Software Engineering',
+      school: 'ISIMM, Université de Monastir',
+      major: 'Bachelor\'s in Software Engineering',
       image: '/images/images2/education/isimmlogo.png',
       logo: 'college',
       start: 'Sep 2020',
@@ -30,7 +37,7 @@ export type EducationItemType = {
     },
     {
       school: 'Universidad de Alcalá (UAH), Spain',
-      major: 'Erasmus+ Summer School in Information Technology',
+      major: 'Erasmus+ Summer School in Information Technologies: cybersecurity, big data and data integration (Docker, PySpark)',
       image: '/images/images2/education/uah.jpg',
       logo: 'college',
       start: 'Jul 2022',

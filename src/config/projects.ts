@@ -1,7 +1,6 @@
 // projects
-export const projectHeadLine = "Open Source Projects"
-export const projectIntro = "Check out my open-source projects below – where I turn coffee into code and bugs into features! 🚀 These showcase my expertise in full-stack development, AI/ML integration, cloud architecture, and DevOps. Feel free to explore, fork, and contribute!"
-
+export const projectHeadLine = "Featured Projects"
+export const projectIntro = "Cloud, DevOps and AI projects I've built, from internship platforms to ML pipelines. The code for each one is on GitHub."
 export type ProjectItemType = {
     name: string
     description: string
@@ -19,50 +18,68 @@ export type ProjectItemType = {
   // projects
   export const projects: Array<ProjectItemType> = [
     {
-      name: 'My Portfolio Website',
+      name: 'AiLine Pro',
       description:
-        'Personal portfolio showcasing my projects, experience, and skills. Originally based on Corey Chiu\'s amazing template, I\'ve added extensive enhancements including AI-powered project descriptions, detailed work experience with tech stacks, side-by-side career/education layout, smooth animations, and personalized touches. It\'s funny to put your portfolio as a project in your portfolio, right? 😄',
-      link: { href: 'https://github.com/iAmCorey/coreychiu-portfolio-template', label: 'View Template on GitHub' },
-      category: ['Portfolio', 'Web'],
-      techStack: ['Next.js', 'TypeScript', 'React', 'TailwindCSS', 'Framer Motion'],
-      tags: ['Portfolio', 'Next.js', 'React', 'Web Design']
+        'AI platform that analyzes organizational culture using NLP and machine learning, with real-time dashboards and a microservices architecture deployed on Azure.',
+      link: { href: 'https://github.com/jihen22/AilinePlateform', label: 'View on GitHub' },
+      category: ['AI/ML', 'Cloud'],
+      techStack: ['Angular', 'Spring Boot', 'PostgreSQL', 'Azure', 'Docker', 'Elasticsearch', 'NLP', 'ML'],
+      tags: ['AI', 'Microservices', 'Azure', 'NLP']
     },
     {
-      name: 'AiLine Pro - AI-Powered Culture Platform',
+      name: 'Internship Management Platform',
       description:
-        'Microservices platform using NLP and ML for organizational value alignment with real-time dashboards. Architected with Domain-Driven Design and cloud-native Azure infrastructure.',
-      link: { href: 'https://github.com/jihen22/AilinePlateform', label: 'View on GitHub' },
-      category: ['Platform', 'AI/ML'],
-      techStack: ['Angular', 'TypeScript', 'Spring Boot', 'PostgreSQL', 'Azure', 'NLP', 'ML', 'Docker', 'Elasticsearch'],
-      tags: ['AI', 'Microservices', 'Cloud', 'NLP', 'ML']
+        'Web platform for managing internships and final-year projects (PFE), with AI features: CV and offer matching, risk indicators, report similarity and anomaly detection.',
+      link: { href: 'https://github.com/jihen22/internship-management-platform', label: 'View on GitHub' },
+      category: ['Web', 'AI'],
+      techStack: ['Python', 'Django', 'Bootstrap', 'AI'],
+      tags: ['Django', 'Matching', 'Anomaly Detection']
+    },
+    {
+      name: 'PriceWatch ML',
+      description:
+        'Machine learning project for tracking and predicting prices: price drift detection and buy alerts, served through a FastAPI service and a Streamlit dashboard.',
+      link: { href: 'https://github.com/jihen22/pricewatch-ml', label: 'View on GitHub' },
+      category: ['ML', 'Data'],
+      techStack: ['Python', 'Machine Learning', 'FastAPI', 'Streamlit'],
+      tags: ['ML', 'Forecasting', 'Python']
     },
     {
       name: 'Automated Monetary Management DevOps Pipeline',
       description:
-        'Full CI/CD pipeline with automated testing at every development stage for enterprise application. Demonstrates DevOps best practices and continuous integration.',
+        'End-to-end Jenkins CI/CD pipeline with automated tests at every stage for an enterprise Java application.',
       link: { href: 'https://github.com/jihen22/Automated-MonetaryManagement-DevOps-Pipeline', label: 'View on GitHub' },
-      category: ['DevOps', 'Pipeline'],
+      category: ['DevOps', 'CI/CD'],
       techStack: ['Java', 'Jenkins', 'CI/CD', 'Automated Testing'],
-      tags: ['DevOps', 'CI/CD', 'Jenkins', 'Automation']
+      tags: ['DevOps', 'Jenkins', 'Automation']
     },
     {
-      name: 'Advanced CRUD Generator with Laravel',
+      name: 'Laravel CRUD Generator',
       description:
-        'Intelligent code generator creating CRUD operations and admin interfaces from database schema. Reduced database setup time by 60% for development teams.',
+        'Automation tool built during my Enterprise eSolutions internship that generates CRUD operations and admin pages from a database schema, cutting database setup time by 60%.',
       link: { href: 'https://github.com/jihen22/CRUDGenerator', label: 'View on GitHub' },
       category: ['Tool', 'Backend'],
-      techStack: ['Laravel', 'PHP', 'MySQL', 'Bootstrap', 'JavaScript', 'SCSS', 'Blade'],
-      tags: ['Code Generation', 'Laravel', 'PHP', 'Productivity']
+      techStack: ['Laravel', 'PHP', 'MySQL', 'Bootstrap'],
+      tags: ['Automation', 'Laravel', 'PHP']
     },
     {
-      name: 'Employee Manager Application (Full Stack)',
+      name: 'Employee Manager',
       description:
-        'Full-stack system with Angular frontend, Spring Boot backend, and comprehensive testing suite. Engineered enterprise employee management with improved transaction tracking.',
+        'Employee management system with an Angular frontend and a Spring Boot backend, built during my internship at CPG.',
       link: { href: 'https://github.com/jihen22/employeemanagerFront', label: 'View on GitHub' },
-      category: ['Application', 'Full-Stack'],
-      techStack: ['Angular', 'TypeScript', 'Spring Boot', 'MySQL', 'Karma', 'RESTful APIs'],
-      tags: ['Full-Stack', 'Enterprise', 'Angular', 'Spring Boot']
+      category: ['Full-Stack'],
+      techStack: ['Angular', 'TypeScript', 'Spring Boot', 'MySQL'],
+      tags: ['Full-Stack', 'Angular', 'Spring Boot']
+    },
+    {
+      name: 'Portfolio',
+      description:
+        'This website, with an AI chatbot and smooth animations. Live at jihenportfolio.netlify.app.',
+      link: { href: 'https://github.com/jihen22/JihenPortfolio', label: 'View on GitHub' },
+      category: ['Web'],
+      techStack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+      tags: ['Portfolio', 'Next.js']
     }
   ]
-  
+
   export const githubProjects: Array<ProjectItemType> = []

@@ -1,0 +1,8 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NEXT_PUBLIC_SITE_URL = "https://jihenportfolio.netlify.app"
+  NEXT_PUBLIC_UTM_SOURCE = "jihenportfolio.netlify.app"

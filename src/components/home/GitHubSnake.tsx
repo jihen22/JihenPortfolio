@@ -11,6 +11,8 @@ export default function GitHubSnake() {
           alt="GitHub contribution snake animation"
           width={1000}
           height={100}
+          className="h-auto w-full"
+          unoptimized
           priority
         />
       </div>
@@ -20,6 +22,8 @@ export default function GitHubSnake() {
           alt="GitHub contribution snake animation (dark mode)"
           width={1000}
           height={100}
+          className="h-auto w-full"
+          unoptimized
           priority
         />
       </div>

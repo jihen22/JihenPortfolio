@@ -1,156 +1,117 @@
-'use client'
-
-import { careerList, educationList } from '@/config/infoConfig'
-import { CustomIcon } from '@/components/shared/CustomIcon'
 import Image from 'next/image'
-import { useState } from 'react'
+import { Briefcase, GraduationCap } from 'lucide-react'
+import { careerList, educationList } from '@/config/infoConfig'
+import { SectionHeading } from '@/components/home/SectionHeading'
 
-export default function CareerEducationGrid() {
-  const [hoveredIndex, setHoveredIndex] = useState<string | null>(null)
-
+function Logo({ src, alt, fallback }: { src?: string; alt: string; fallback: React.ReactNode }) {
   return (
-    <div className="space-y-0">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 py-12 border-t border-muted">
-        {/* Work Experience Column */}
-        <section>
-          <div className="mb-8">
-            <h2 className="text-3xl font-bold tracking-tight mb-2">
-              Work Experience
-            </h2>
-            <p className="text-muted-foreground">
-              Professional journey and career highlights
-            </p>
-          </div>
-
-          <div className="space-y-6">
-            {careerList.map((job, index) => {
-              const itemId = `career-${index}`
-              const isHovered = hoveredIndex === itemId
-              return (
-              <div
-                key={index}
-                className="flex gap-4 pb-6 border-b border-muted last:border-b-0 transition-all duration-300 ease-out cursor-pointer group"
-                onMouseEnter={() => setHoveredIndex(itemId)}
-                onMouseLeave={() => setHoveredIndex(null)}
-                style={{
-                  transform: isHovered ? 'translateX(8px)' : 'translateX(0)',
-                  opacity: isHovered ? 1 : 0.9,
-                }}
-              >
-                <div className="flex-shrink-0 mt-1">
-                  {job.image ? (
-                    <div className="relative w-12 h-12 rounded-full overflow-hidden bg-primary/10 flex items-center justify-center transition-transform duration-300 ease-out" style={{ transform: isHovered ? 'scale(1.1) rotate(5deg)' : 'scale(1) rotate(0deg)' }}>
-                      <Image
-                        src={job.image}
-                        alt={job.company}
-                        width={48}
-                        height={48}
-                        className="object-cover w-full h-full"
-                      />
-                    </div>
-                  ) : (
-                    <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 transition-transform duration-300 ease-out" style={{ transform: isHovered ? 'scale(1.1) rotate(5deg)' : 'scale(1) rotate(0deg)' }}>
-                      <CustomIcon name="briefcase" size={20} />
-                    </div>
-                  )}
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-lg">
-                    {job.title}
-                  </h3>
-                  <p className="text-sm text-primary font-medium mt-1">
-                    {job.company}
-                  </p>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    {job.start} – {job.end}
-                  </p>
-                  {job.description && job.description.length > 0 && (
-                    <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                      {job.description.map((desc, idx) => (
-                        <li key={idx} className="flex gap-2">
-                          <span className="text-primary mt-0.5">•</span>
-                          <span>{desc}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {job.techStack && job.techStack.length > 0 && (
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {job.techStack.map((tech, idx) => (
-                        <span key={idx} className="inline-block px-2 py-1 text-xs bg-primary/10 text-primary rounded">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            )
-            })}
-          </div>
-        </section>
-
-        {/* Education Column */}
-        <section>
-          <div className="mb-8">
-            <h2 className="text-3xl font-bold tracking-tight mb-2">
-              Education
-            </h2>
-            <p className="text-muted-foreground">
-              Academic background and qualifications
-            </p>
-          </div>
-
-          <div className="space-y-6">
-            {educationList.map((edu, index) => {
-              const itemId = `education-${index}`
-              const isHovered = hoveredIndex === itemId
-              return (
-              <div
-                key={index}
-                className="flex gap-4 pb-6 border-b border-muted last:border-b-0 transition-all duration-300 ease-out cursor-pointer group"
-                onMouseEnter={() => setHoveredIndex(itemId)}
-                onMouseLeave={() => setHoveredIndex(null)}
-                style={{
-                  transform: isHovered ? 'translateX(8px)' : 'translateX(0)',
-                  opacity: isHovered ? 1 : 0.9,
-                }}
-              >
-                <div className="flex-shrink-0 mt-1">
-                  {edu.image ? (
-                    <div className="relative w-12 h-12 rounded-full overflow-hidden bg-primary/10 flex items-center justify-center transition-transform duration-300 ease-out" style={{ transform: isHovered ? 'scale(1.1) rotate(-5deg)' : 'scale(1) rotate(0deg)' }}>
-                      <Image
-                        src={edu.image}
-                        alt={edu.school}
-                        width={48}
-                        height={48}
-                        className="object-cover w-full h-full"
-                      />
-                    </div>
-                  ) : (
-                    <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 transition-transform duration-300 ease-out" style={{ transform: isHovered ? 'scale(1.1) rotate(-5deg)' : 'scale(1) rotate(0deg)' }}>
-                      <CustomIcon name="college" size={20} />
-                    </div>
-                  )}
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-lg">
-                    {edu.major}
-                  </h3>
-                  <p className="text-sm text-primary font-medium mt-1">
-                    {edu.school}
-                  </p>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    {edu.start} – {edu.end}
-                  </p>
-                </div>
-              </div>
-            )
-            })}
-          </div>
-        </section>
-      </div>
-    </div>
+    <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/70 bg-white p-1.5 shadow-sm">
+      {src ? (
+        <Image
+          src={src}
+          alt={alt}
+          width={44}
+          height={44}
+          sizes="88px"
+          quality={90}
+          className="h-full w-full object-contain"
+        />
+      ) : (
+        <span className="text-primary">{fallback}</span>
+      )}
+    </span>
   )
 }
 
+function TimelineItem({
+  logo,
+  title,
+  subtitle,
+  period,
+  children,
+}: {
+  logo: React.ReactNode
+  title: string
+  subtitle: string
+  period: string
+  children?: React.ReactNode
+}) {
+  return (
+    <li className="group relative flex gap-4 pb-8 last:pb-0">
+      {/* vertical rail */}
+      <span aria-hidden className="absolute left-[21px] top-12 bottom-0 w-px bg-border group-last:hidden" />
+      {logo}
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{period}</p>
+        <h3 className="mt-1 font-display font-semibold leading-snug">{title}</h3>
+        <p className="mt-0.5 text-sm font-medium text-primary">{subtitle}</p>
+        {children}
+      </div>
+    </li>
+  )
+}
+
+export default function CareerEducationGrid() {
+  return (
+    <>
+      <SectionHeading
+        eyebrow="Journey"
+        title="Experience & education"
+        intro="Internships where I shipped real software, and the degrees behind them."
+      />
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_1fr]">
+        <div className="card-surface p-5 sm:p-7">
+          <h3 className="mb-6 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            <Briefcase className="h-4 w-4" /> Work experience
+          </h3>
+          <ol>
+            {careerList.map((job) => (
+              <TimelineItem
+                key={job.company + job.start}
+                logo={<Logo src={job.image} alt={job.company} fallback={<Briefcase className="h-5 w-5" />} />}
+                title={job.title}
+                subtitle={job.company}
+                period={`${job.start} – ${job.end}`}
+              >
+                {job.description && job.description.length > 0 && (
+                  <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {job.description.map((desc) => (
+                      <li key={desc} className="flex gap-2">
+                        <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
+                        <span>{desc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {job.techStack && job.techStack.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {job.techStack.map((tech) => (
+                      <span key={tech} className="chip">{tech}</span>
+                    ))}
+                  </div>
+                )}
+              </TimelineItem>
+            ))}
+          </ol>
+        </div>
+
+        <div className="card-surface h-fit p-5 sm:p-7">
+          <h3 className="mb-6 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            <GraduationCap className="h-4 w-4" /> Education
+          </h3>
+          <ol>
+            {educationList.map((edu) => (
+              <TimelineItem
+                key={edu.major}
+                logo={<Logo src={edu.image} alt={edu.school} fallback={<GraduationCap className="h-5 w-5" />} />}
+                title={edu.major}
+                subtitle={edu.school}
+                period={edu.start === edu.end ? edu.start : `${edu.start} – ${edu.end}`}
+              />
+            ))}
+          </ol>
+        </div>
+      </div>
+    </>
+  )
+}

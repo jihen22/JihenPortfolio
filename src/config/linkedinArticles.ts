@@ -14,7 +14,7 @@ export const linkedinArticlesIntro = "Sharing my thoughts on AI-driven solutions
 export const linkedinProfile = {
   name: 'Jihen Messaoud',
   url: 'https://www.linkedin.com/in/jihenme',
-  headline: 'Full-Stack Developer | AI-Driven Solutions & Cloud Innovation'
+  headline: 'Software Engineer | Cloud & DevOps | Data & AI'
 }
 
 // Featured LinkedIn articles/posts

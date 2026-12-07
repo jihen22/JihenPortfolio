@@ -16,47 +16,44 @@ export type CareerItemType = {
   export const careerList: Array<CareerItemType> = [
     {
       company: 'AiLine',
-      title: 'Full-Stack AI Developer Intern',
+      title: 'AI Developer, Full-Stack (Internship)',
       image: '/images/images2/companies/ailinelogo.png',
       logo: 'briefcase',
       start: 'Jan 2025',
       end: 'Aug 2025',
       description: [
-        'Developed AiLine Pro, an AI platform aligning organizational values using NLP analysis and ML recommendations',
-        'Architected microservices solution with Domain-Driven Design and cloud-native Azure infrastructure',
-        'Built interactive dashboards enabling C-level executives to monitor real-time engagement metrics',
-        'Implemented Elasticsearch monitoring system and established CI/CD pipelines with Azure DevOps',
-        'Led Agile/Scrum development across 2 releases and 5 sprints'
+        'Set up CI/CD pipelines with Azure DevOps to build, test and deploy the platform\'s services',
+        'Containerized the microservices with Docker and deployed them on cloud-native Azure infrastructure',
+        'Implemented Elasticsearch monitoring so the team could detect and diagnose issues early',
+        'Developed AiLine Pro, an AI platform analyzing organizational values with NLP and machine learning',
+        'Built real-time executive dashboards and designed the microservices architecture (DDD) over 5 Scrum sprints'
       ],
-      techStack: ['Angular', 'Spring Boot', 'PostgreSQL', 'Azure', 'NLP', 'ML', 'Elasticsearch', 'Docker', 'CI/CD']
+      techStack: ['Azure', 'Azure DevOps', 'Docker', 'Elasticsearch', 'Spring Boot', 'Angular', 'PostgreSQL', 'NLP', 'ML']
     },
     {
       company: 'Enterprise eSolutions',
-      title: 'Web Developer Intern',
+      title: 'Web Developer (Internship)',
       image: '/images/images2/companies/esolutions logo.png',
       logo: 'briefcase',
       start: 'Feb 2023',
       end: 'Jul 2023',
       description: [
-        'Built intelligent Laravel CRUD generator with admin dashboard, reducing database setup time by 60%',
-        'Automated code generation for 8-developer team, eliminating repetitive tasks',
-        'Delivered comprehensive technical documentation for seamless knowledge transfer'
+        'Built an automation tool (Laravel CRUD generator) that cut database setup time by 60%',
+        'Removed repetitive coding work for 8 developers and documented the tool for handover'
       ],
-      techStack: ['Laravel', 'PHP', 'MySQL', 'Bootstrap', 'AJAX', 'Git']
+      techStack: ['Laravel', 'PHP', 'MySQL', 'Git']
     },
     {
       company: 'Compagnie des Phosphates de Gafsa (CPG)',
-      title: 'Full Stack Developer Intern',
+      title: 'Full-Stack Developer (Internship)',
       image: '/images/images2/companies/cpg logo.png',
       logo: 'briefcase',
       start: 'Jun 2022',
       end: 'Sep 2022',
       description: [
-        'Engineered enterprise employee management system with improved transaction tracking',
-        'Streamlined purchasing workflows, saving 15+ staff hours monthly',
-        'Developed RESTful APIs and responsive UI with Angular and Spring Boot'
+        'Built an employee management system that saved over 15 hours of manual work a month'
       ],
-      techStack: ['Angular', 'Spring Boot', 'MySQL', 'RESTful APIs', 'Karma', 'TypeScript']
+      techStack: ['Spring Boot', 'Angular', 'MySQL']
     },
     {
       company: 'Microsoft Tech Club - ISIM Monastir',
@@ -66,8 +63,7 @@ export type CareerItemType = {
       start: 'Oct 2021',
       end: 'May 2022',
       description: [
-        'Coordinated multiple technical events, boosting student engagement by 40%',
-        'Streamlined administrative operations and meeting documentation processes'
+        'Coordinated technical events and handled the club\'s administration and meeting notes'
       ],
       techStack: []
     }

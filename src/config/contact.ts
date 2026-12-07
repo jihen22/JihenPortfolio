@@ -34,7 +34,7 @@ export const contactMethods: Array<ContactMethodType> = [
   },
   {
     name: 'Location',
-    value: 'Gafsa, Tunisia',
+    value: 'Tunis, Tunisia',
     icon: 'map-pin',
     type: 'location'
   }

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { X, Send } from 'lucide-react'
+import { X, Send, MessageCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface Message {
@@ -13,44 +13,40 @@ interface Message {
 
 const CV_DATA = {
   name: 'Jihen Messaoud',
-  title: 'Full-Stack AI Developer',
-  headline: 'AI-Driven Solutions & Cloud Innovation | Software Engineering Master\'s Graduate',
-  location: 'Gafsa, Tunisia',
+  title: 'Software Engineer (Cloud & DevOps, Data & AI)',
+  location: 'Tunis, Tunisia',
   email: 'jihenmessaoud992@gmail.com',
   linkedin: 'linkedin.com/in/jihenme',
   github: 'github.com/jihen22',
-  summary: 'Results-driven Full-Stack Developer with expertise in AI-powered solutions and cloud architecture. Proven track record in designing scalable microservices, implementing CI/CD pipelines, and delivering enterprise-grade applications.',
-  currentRole: 'Full-Stack AI Developer Intern at AiLine (Jan – Aug 2025)',
-  skills: ['Angular', 'React', 'Spring Boot', 'Node.js', 'Azure', 'Docker', 'Kubernetes', 'NLP', 'Machine Learning', 'CI/CD'],
-  languages: ['Arabic (Native)', 'English (Bilingual)', 'French (Bilingual)', 'German (Elementary)', 'Spanish (Limited)'],
-  education: 'Professional Master\'s Degree in Software Engineering from ISIMM (Sep 2023 – Oct 2025)',
-  thesis: 'Development of AI-Powered Solution for Organizational Culture Alignment',
+  skills: ['Azure', 'AWS', 'Docker', 'Kubernetes', 'Jenkins', 'Azure DevOps', 'Elasticsearch', 'Prometheus', 'Grafana', 'Python', 'TensorFlow', 'PySpark', 'Spring Boot', 'Django', 'Angular'],
+  languages: ['Arabic (native)', 'English (bilingual)', 'French (bilingual)', 'German (A2)', 'Spanish (basic)'],
+  thesis: 'an AI-based solution for organizational culture alignment',
 }
 
 const GREETING_MESSAGES = [
-  `Hey, thanks for stopping by! 👋 I'm Jihen. Hope you find something cool here! Feel free to ask me anything about my work, projects, or background. I'm always happy to chat!`,
-  `What's up! 🚀 I'm Jihen, and I'm stoked you're here. Whether you want to know about my tech stack, recent projects, or just want to connect, I'm all ears. What's on your mind?`,
-  `Hey there! 👨‍💻 Welcome to my corner of the internet. I'm Jihen, a full-stack developer passionate about AI and cloud solutions. Ask me anything – I love talking about tech, innovation, and building cool stuff!`,
+  `Hi, thanks for stopping by! 👋 I'm Jihen. Ask me about my experience, projects, skills, certifications, education or how to reach me.`,
 ]
 
 const BOT_RESPONSES: Record<string, string> = {
-  'who are you': `Hey! I'm ${CV_DATA.name}, a ${CV_DATA.title} based in ${CV_DATA.location}. I'm really passionate about building intelligent solutions that solve real-world problems. ${CV_DATA.summary} I love working at the intersection of AI and cloud technologies, and I'm always excited to tackle new challenges and learn cutting-edge technologies. Whether it's architecting microservices, implementing machine learning models, or optimizing DevOps pipelines, I'm all in!`,
+  'who are you': `I'm ${CV_DATA.name}, a ${CV_DATA.title} based in ${CV_DATA.location}. I have a Master's in Software Engineering from ISIMM (Université de Monastir) and I'm now a fourth-year engineering student in Data and Artificial Intelligence at TEK-UP. I build and deploy cloud-native applications, set up CI/CD pipelines, and work on NLP and machine learning projects.`,
 
-  'what do you do': `Right now, I'm working as a ${CV_DATA.currentRole}, where I get to do some really exciting stuff! I'm building AI-powered platforms that help organizations align their values and culture. On the technical side, I'm architecting microservices solutions, implementing NLP and ML algorithms, and setting up robust CI/CD pipelines with Azure DevOps. It's been an incredible journey working with cutting-edge technologies like Angular, Spring Boot, PostgreSQL, and Elasticsearch. The best part? I get to work on problems that actually matter and make a real impact on how companies operate.`,
+  'what do you do': `I'm studying Data and AI engineering at TEK-UP. Before that I was an AI developer intern at AiLine (Jan to Aug 2025), where I set up Azure DevOps CI/CD pipelines, containerized microservices with Docker, deployed them on Azure, and added Elasticsearch monitoring. Right now I'm learning advanced Kubernetes and Azure cloud architecture.`,
 
-  'skills': `I've got a pretty solid toolkit! My core skills include: ${CV_DATA.skills.join(', ')}, and more. But beyond just the tech stack, I'm really strong in microservices architecture, DevOps practices, and Agile methodologies. I'm experienced with Domain-Driven Design, event-driven architecture, and building scalable systems that can handle real-world demands. I'm also passionate about staying current with emerging technologies – whether it's the latest in AI/ML, cloud platforms, or development frameworks. I believe in continuous learning and always pushing myself to master new tools and techniques.`,
+  'skills': `My main tools: ${CV_DATA.skills.join(', ')}. I also write Java, PHP, JavaScript/TypeScript and SQL, and work with PostgreSQL, MySQL and MongoDB. On the practice side: REST APIs, microservices, Agile/Scrum and TDD.`,
 
-  'experience': `I've had the privilege of working across different industries and roles, which has given me a well-rounded perspective on software development. Most recently, I was a Full-Stack AI Developer at AiLine, where I architected microservices solutions and built interactive dashboards for C-level executives. Before that, I worked as a Web Developer at Enterprise eSolutions, where I built an intelligent Laravel CRUD generator that reduced database setup time by 60% for an 8-developer team. I also had an internship at Compagnie des Phosphates de Gafsa (CPG), where I engineered an enterprise employee management system that streamlined workflows and saved 15+ staff hours monthly. Each role has taught me something valuable about building robust, scalable, and user-centric applications.`,
+  'experience': `At AiLine (2025) I set up CI/CD with Azure DevOps, deployed Dockerized microservices on Azure, added Elasticsearch monitoring, and built AiLine Pro, an NLP and ML platform for organizational culture. At Enterprise eSolutions (2023) I built a Laravel CRUD generator that cut database setup time by 60% for 8 developers. At CPG (2022) I built an employee management system with Spring Boot and Angular that saved over 15 hours of manual work a month.`,
 
-  'education': `I'm a recent graduate with a ${CV_DATA.education}. My thesis was all about "${CV_DATA.thesis}" – basically, I developed an AI-powered platform that uses NLP and machine learning to help organizations understand and align their culture with their values. It was a fascinating project that combined everything I love: AI, software architecture, and solving real business problems. Beyond my degree, I've also completed an Erasmus+ Summer School in IT at Universidad de Alcalá in Spain, where I dove deep into cybersecurity, big data, and data integration technologies like PySpark, Docker, and Tableau. I'm a big believer in continuous learning, so I'm always taking courses and certifications to stay ahead of the curve!`,
+  'education': `I'm in my fourth year of an engineering degree in Data and Artificial Intelligence at TEK-UP. I hold a Professional Master's (2025) and a Bachelor's (2023) in Software Engineering from ISIMM, Université de Monastir; my master's thesis was ${CV_DATA.thesis}. In 2022 I attended an Erasmus+ summer school at Universidad de Alcalá in Spain on cybersecurity, big data and data integration (Docker, PySpark).`,
 
-  'languages': `I'm multilingual! I speak ${CV_DATA.languages.join(', ')}. Growing up in Tunisia and being exposed to different cultures has given me a unique perspective. I'm fluent in Arabic, English, and French, which helps me collaborate with diverse teams and understand different markets. I also have some German and Spanish under my belt, which I'm always working to improve. Being multilingual has definitely helped me in my career, especially when working with international teams and clients.`,
+  'certif': `My certifications: PCAP (Python Institute), Professional Cloud Architect (CloudSkills Institute), Docker & Kubernetes Engineer (KodeKloud), AWS Academy Cloud Foundations, Azure AI Fundamentals (AI-900) and Certified AI Solutions Developer (OpenAI Academy).`,
 
-  'contact': `I'd love to connect! You can reach me at ${CV_DATA.email} – feel free to drop me a message anytime. I'm also pretty active on LinkedIn at ${CV_DATA.linkedin}, where I share insights about AI, cloud architecture, and software development. You can also check out my GitHub at ${CV_DATA.github} to see some of my projects and contributions. Whether you want to discuss potential opportunities, collaborate on a project, or just chat about tech, I'm always open to connecting with like-minded people!`,
+  'languages': `I speak ${CV_DATA.languages.join(', ')}.`,
 
-  'projects': `I've worked on some really cool projects that I'm proud of! AiLine Pro is probably my most ambitious – it's an AI-powered culture platform that uses NLP and machine learning to help organizations align their values. Then there's the Automated Monetary Management DevOps Pipeline, which showcases my DevOps expertise with full CI/CD automation and testing at every stage. I also built an Advanced CRUD Generator with Laravel that intelligently creates CRUD operations and admin interfaces from database schemas – it's a productivity game-changer! And the Employee Manager Application is a full-stack system with Angular frontend, Spring Boot backend, and comprehensive testing. Each project has taught me something new and pushed me to grow as a developer.`,
+  'contact': `You can email me at ${CV_DATA.email}, message me on LinkedIn (${CV_DATA.linkedin}), or look at my code on GitHub (${CV_DATA.github}).`,
 
-  'location': `I'm based in ${CV_DATA.location}, Tunisia – a beautiful country with a rich history! While I'm currently working remotely, I'm always open to opportunities that allow me to collaborate with talented people from around the world. The remote work setup has been fantastic for me, as it's allowed me to work on exciting projects while staying connected to my roots. If you're ever in Tunisia or want to chat about tech over a virtual coffee, I'm always up for it!`,
+  'projects': `My featured projects: AiLine Pro (NLP and ML culture analytics on Azure microservices), an Internship Management Platform in Django with CV/offer matching and anomaly detection, PriceWatch ML for price tracking and prediction, and a Jenkins CI/CD pipeline for an enterprise Java app. They're all on GitHub at ${CV_DATA.github}.`,
+
+  'location': `I'm based in ${CV_DATA.location}, and I'm open to remote work.`,
 
   'hello': GREETING_MESSAGES[0],
   'hi': GREETING_MESSAGES[0],
@@ -65,11 +61,11 @@ function findBestResponse(userMessage: string): string {
     }
   }
 
-  return `That's a great question! I appreciate the curiosity. Feel free to ask me about my skills, experience, education, projects, or how to get in touch. I'm here to chat about anything related to my work and background. What else would you like to know?`
+  return `That's a great question! I appreciate the curiosity. Ask me about my skills, experience, education, projects, certifications, or how to get in touch. I'm here to chat about anything related to my work and background. What else would you like to know?`
 }
 
 export function ChatBot() {
-  const [isOpen, setIsOpen] = useState(true)
+  const [isOpen, setIsOpen] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
@@ -87,7 +83,6 @@ export function ChatBot() {
         sender: 'jihen',
         timestamp: new Date(),
       }])
-      setIsVisible(true)
     }, 300)
     return () => clearTimeout(timer)
   }, [])
@@ -159,17 +154,18 @@ export function ChatBot() {
             setIsOpen(true)
             setIsVisible(true)
           }}
-          className="fixed bottom-6 right-6 z-40 flex items-center justify-center w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 animate-bounce"
+          className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-gradient-brand py-3 pl-4 pr-5 text-sm font-semibold text-white shadow-xl shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-primary/50 sm:bottom-6 sm:right-6"
           aria-label="Open chat with Jihen"
         >
-          💬
+          <MessageCircle className="h-5 w-5" />
+          <span className="hidden sm:inline">Ask me anything</span>
         </button>
       )}
 
       {/* Chat window */}
       {isOpen && (
         <div className={cn(
-          "fixed bottom-6 right-6 z-50 w-96 max-w-[calc(100vw-2rem)] h-[600px] max-h-[80vh] flex flex-col rounded-2xl border border-border bg-card shadow-2xl transition-all duration-500 ease-out",
+          "fixed inset-x-3 bottom-3 z-50 flex h-[min(560px,calc(100dvh-5.5rem))] flex-col rounded-2xl border border-border bg-card shadow-2xl transition-all duration-300 ease-out sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-96",
           isVisible ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 translate-y-8 pointer-events-none"
         )}>
           {/* Header */}
@@ -181,7 +177,7 @@ export function ChatBot() {
             <button
               onClick={() => {
                 setIsVisible(false)
-                setTimeout(() => setIsOpen(false), 300)
+                setIsOpen(false)
               }}
               className="p-1 hover:bg-muted rounded-md transition-colors hover:rotate-90 duration-300"
               aria-label="Close chat"
@@ -203,7 +199,7 @@ export function ChatBot() {
           >
             <div
               className={cn(
-                'max-w-xs px-4 py-3 rounded-2xl text-sm leading-relaxed',
+                'max-w-[85%] px-4 py-3 rounded-2xl text-sm leading-relaxed',
                 message.sender === 'user'
                   ? 'bg-primary text-primary-foreground rounded-br-none shadow-md'
                   : 'bg-muted text-foreground rounded-bl-none shadow-sm'
@@ -235,7 +231,7 @@ export function ChatBot() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask me anything..."
-            className="flex-1 px-4 py-2.5 rounded-full border border-border bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent text-sm transition-all duration-200"
+            className="min-w-0 flex-1 px-4 py-2.5 rounded-full border border-border bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent text-base sm:text-sm transition-all duration-200"
           />
           <button
             type="submit"
