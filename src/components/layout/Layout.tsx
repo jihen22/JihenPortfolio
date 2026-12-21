@@ -1,6 +1,5 @@
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
-import { PocketBuddy } from '@/components/buddy/PocketBuddy'
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -16,7 +15,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <main className="flex-auto">{children}</main>
         <Footer />
       </div>
-      <PocketBuddy />
     </>
   )
 }
