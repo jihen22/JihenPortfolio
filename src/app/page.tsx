@@ -8,8 +8,8 @@ import {
   headline,
   introduction,
   email,
-  activityHeadLine,
-  activityIntro,
+  linkedinArticlesHeadLine,
+  linkedinArticlesIntro,
   projectHeadLine,
   projectIntro,
   projects,
@@ -23,9 +23,7 @@ import CareerEducationGrid from '@/components/about/CareerEducationGrid'
 import CertificationsSection from '@/components/about/CertificationsSection'
 import SkillsSection from '@/components/home/SkillsSection'
 import { SectionHeading } from '@/components/home/SectionHeading'
-import { LinkedInPostGrid } from '@/components/home/LinkedInPostGrid'
-import { LinkedInMarqueeVertical } from '@/components/home/LinkedInMarqueeVertical'
-import { ChatBot } from '@/components/shared/ChatBot'
+import { LinkedInBoard } from '@/components/home/LinkedInBoard'
 
 export default async function Home() {
   return (
@@ -137,9 +135,8 @@ export default async function Home() {
 
         {/* LinkedIn activity */}
         <section id="activity" className="mt-24 sm:mt-32">
-          <SectionHeading eyebrow="LinkedIn" title={activityHeadLine} intro={activityIntro} />
-          <LinkedInPostGrid />
-          <LinkedInMarqueeVertical />
+          <SectionHeading eyebrow="LinkedIn" title={linkedinArticlesHeadLine} intro={linkedinArticlesIntro} />
+          <LinkedInBoard />
         </section>
 
         {/* Contact */}
@@ -171,7 +168,6 @@ export default async function Home() {
           </div>
         </section>
       </Container>
-      <ChatBot />
     </>
   )
 }

@@ -65,12 +65,9 @@ export const socialLinks: Array<SocialLinkType> = [
 // https://simpleicons.org/
 export const techIcons = [
   // Cloud & DevOps
-  "microsoftazure",
-  "amazonaws",
   "docker",
   "kubernetes",
   "jenkins",
-  "azuredevops",
   "git",
   "github",
   "gitlab",
@@ -95,7 +92,6 @@ export const techIcons = [
   "python",
   "tensorflow",
   "apachespark",
-  "tableau",
   // Languages
   "openjdk",
   "javascript",

@@ -8,8 +8,8 @@ export type LinkedInArticleType = {
   icon?: string
 }
 
-export const linkedinArticlesHeadLine = "Articles & Insights"
-export const linkedinArticlesIntro = "Sharing my thoughts on AI-driven solutions, cloud innovation, DevOps practices, and modern software engineering on LinkedIn."
+export const linkedinArticlesHeadLine = "Notes from my LinkedIn"
+export const linkedinArticlesIntro = "A few things I wrote about on LinkedIn: learning AI, my master's, certifications and coding challenges. Pick a topic or open a note to read the full post."
 
 export const linkedinProfile = {
   name: 'Jihen Messaoud',
